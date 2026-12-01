@@ -37,7 +37,7 @@ bun run deploy:cloudflare
 
 For Cloudflare Workers Builds, use `bun run build:cloudflare` as the build
 command and `bun run deploy` as the deploy command. Set the build variable
-`BUN_VERSION=1.3.14` to match the repository toolchain. Test the generated
+`BUN_VERSION=1.4.5` to match the repository toolchain. Test the generated
 `workers.dev` URL before attaching `johnnyclee.com` as the production custom
 domain.
 
