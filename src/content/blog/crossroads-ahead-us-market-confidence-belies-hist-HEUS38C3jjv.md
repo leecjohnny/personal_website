@@ -2,7 +2,6 @@
 title: "Crossroads Ahead: US Market Confidence Belies Historic Uncertainty in Economic Growth"
 pubDate: 2025-05-02
 sourceUrl: "https://johnnyclee.com/i/crossroads-ahead-us-market-confidence-belies-hist-HEUS38C3jjv/"
-externalUrl: "https://myriadperspectives.substack.com/p/crossroads-ahead-us-market-confidence"
 ---
 
 One month after Liberation Day, the US stock market looks more or less re-assured about the future economic outlook. For the month of April, the S&P 500 is only down ~1% and the NASDAQ is up ~1%.
