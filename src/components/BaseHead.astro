@@ -1,6 +1,6 @@
 ---
 import { SITE_TITLE } from '../consts';
-import { DEFAULT_SOCIAL_IMAGE } from '../lib/seo';
+import { DEFAULT_SOCIAL_IMAGE, personSchema } from '../lib/seo';
 
 interface Props {
 	title: string;
@@ -44,7 +44,7 @@ const serializeSchema = (schema: Record<string, unknown>) =>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="author" href="/about/" />
+<link rel="author" href={personSchema.url} />
 <link
 	rel="alternate"
 	type="application/rss+xml"
@@ -80,7 +80,7 @@ const serializeSchema = (schema: Record<string, unknown>) =>
 		<meta property="article:modified_time" content={modifiedTime} />
 	)
 }
-{type === 'article' && <meta property="article:author" content="https://johnnyclee.com/about/" />}
+{type === 'article' && <meta property="article:author" content={personSchema.url} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:creator" content="@ByJohnnyLee" />
 <meta name="twitter:title" content={title} />
