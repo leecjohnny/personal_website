@@ -105,8 +105,10 @@ const { variant = 'standard', meta } = Astro.props;
 		stroke-width: 2;
 	}
 
-	.breadcrumb-link:hover {
-		opacity: 0.65;
+	@media (hover: hover) and (pointer: fine) {
+		.breadcrumb-link:hover {
+			opacity: 0.65;
+		}
 	}
 
 	.breadcrumb-link:focus-visible,
@@ -133,12 +135,14 @@ const { variant = 'standard', meta } = Astro.props;
 		background: var(--card);
 		box-shadow: 0 0.35rem 1.25rem rgb(0 0 0 / 0.14);
 		transition:
-			opacity 160ms ease,
-			transform 160ms ease;
+			opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
+			transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
 	}
 
-	.back-to-top:hover {
-		transform: translateY(-2px);
+	@media (hover: hover) and (pointer: fine) {
+		.back-to-top:hover {
+			transform: translateY(-2px);
+		}
 	}
 
 	.back-to-top[data-enhanced='true'][data-visible='false']:not(:focus-visible) {

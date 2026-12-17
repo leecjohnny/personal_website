@@ -3,13 +3,14 @@
 @import "shadcn/tailwind.css";
 
 :root {
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #24292f;
   --card: #ffffff;
   --card-foreground: #24292f;
   --popover: #ffffff;
   --popover-foreground: #24292f;
-  --primary: #0997cc;
+  --primary: #0076a3;
   --primary-foreground: #ffffff;
   --secondary: #f4f4f4;
   --secondary-foreground: #24292f;
@@ -20,9 +21,9 @@
   --destructive: #b42318;
   --border: #dcdcdc;
   --input: #dcdcdc;
-  --ring: #0997cc;
+  --ring: #0076a3;
   --radius: 0.2em;
-  --link: #0997cc;
+  --link: #0076a3;
   --content-max-width: 70ch;
   --page-gutter: clamp(1rem, 4vw, 2rem);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -57,6 +58,7 @@ html {
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: 1em;
+  font-synthesis: none;
   line-height: 1.75;
 }
 
@@ -86,8 +88,10 @@ body {
   text-decoration: none;
 }
 
-:where(a:not([data-slot="button"]):hover) {
-  opacity: 0.65;
+@media (hover: hover) and (pointer: fine) {
+  :where(a:not([data-slot="button"]):hover) {
+    opacity: 0.65;
+  }
 }
 
 img {
@@ -228,15 +232,19 @@ img {
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8em;
+  gap: 0.25rem;
   align-items: center;
-  margin: 0 0 0.5em;
+  margin: 0 0 0.5em -0.5rem;
 }
 
 .social-links a {
   display: inline-flex;
-  gap: 0.3em;
+  gap: 0.35em;
   align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
 }
 
 .social-icon {
@@ -261,8 +269,9 @@ img {
   font-family: inherit;
   font-size: 2em;
   font-weight: 700;
-  letter-spacing: normal;
-  line-height: normal;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 .article-meta {
@@ -313,6 +322,7 @@ img {
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.3;
+  text-wrap: balance;
 }
 
 .markdown-body h2 {
@@ -475,10 +485,13 @@ img {
 	background: var(--card);
 	color: var(--foreground);
 	box-shadow: 0 1em 4em rgb(0 0 0 / 0.3);
+	overscroll-behavior: contain;
 }
 
 .image-lightbox::backdrop {
+	overflow: hidden;
 	background: rgb(0 0 0 / 0.78);
+	overscroll-behavior: contain;
 }
 
 .image-lightbox__panel {
@@ -496,13 +509,20 @@ img {
 }
 
 .image-lightbox__toolbar button {
-	padding: 0.35em 0.65em;
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0.35em 0.85em;
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
 	background: transparent;
 	color: inherit;
 	cursor: pointer;
 	font: inherit;
+}
+
+.image-lightbox__toolbar button:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
 }
 
 .image-lightbox__canvas {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import {
@@ -16,8 +16,11 @@ type Props = {
 };
 
 export default function SharePopover({ title, url }: Props) {
-	const [copied, setCopied] = useState(false);
+	const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+	const [announcement, setAnnouncement] = useState('');
 	const [useNativeShare, setUseNativeShare] = useState(false);
+	const resetTimerRef = useRef<number | undefined>(undefined);
+	const lastAnnouncementRef = useRef('');
 	const xUrl =
 		'https://x.com/intent/post?text=' +
 		encodeURIComponent(title) +
@@ -31,12 +34,32 @@ export default function SharePopover({ title, url }: Props) {
 		setUseNativeShare(
 			mobileViewport.matches && typeof navigator.share === 'function',
 		);
+		return () => {
+			if (resetTimerRef.current !== undefined) {
+				window.clearTimeout(resetTimerRef.current);
+			}
+		};
 	}, []);
 
 	async function copyLink() {
-		await navigator.clipboard.writeText(url);
-		setCopied(true);
-		window.setTimeout(() => setCopied(false), 1800);
+		if (resetTimerRef.current !== undefined) {
+			window.clearTimeout(resetTimerRef.current);
+		}
+		let status: 'copied' | 'failed' = 'copied';
+		try {
+			await navigator.clipboard.writeText(url);
+		} catch {
+			status = 'failed';
+		}
+		setCopyStatus(status);
+		let message = status === 'copied' ? 'Copied' : 'Copy failed';
+		if (message === lastAnnouncementRef.current) message += '\u00A0';
+		lastAnnouncementRef.current = message;
+		setAnnouncement(message);
+		resetTimerRef.current = window.setTimeout(() => {
+			setCopyStatus('idle');
+			setAnnouncement('');
+		}, 1800);
 	}
 
 	async function shareNatively() {
@@ -87,8 +110,15 @@ export default function SharePopover({ title, url }: Props) {
 						size="sm"
 						onClick={copyLink}
 					>
-						{copied ? 'Copied' : 'Copy link'}
+						{copyStatus === 'copied'
+							? 'Copied'
+							: copyStatus === 'failed'
+								? 'Copy failed'
+								: 'Copy link'}
 					</Button>
+					<span className="sr-only" role="status" aria-live="polite">
+						{announcement}
+					</span>
 					<a
 						data-slot="button"
 						className={buttonVariants({

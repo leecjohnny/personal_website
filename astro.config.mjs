@@ -27,7 +27,7 @@ export default defineConfig({
           {
             enabled: cloudflareImageTransforms,
             host: cloudflareImageHost,
-            version: 3,
+            version: 4,
           },
         ],
       ],

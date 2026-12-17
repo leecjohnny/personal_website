@@ -1,4 +1,4 @@
-<dialog class="image-lightbox" data-image-lightbox-dialog aria-label="Full-size image viewer">
+<dialog class="image-lightbox" closedby="any" data-image-lightbox-dialog aria-label="Full-size image viewer">
 	<div class="image-lightbox__panel">
 		<div class="image-lightbox__toolbar">
 			<button type="button" data-image-lightbox-size>Actual size</button>
@@ -26,9 +26,12 @@
 	function closeLightbox() {
 		if (!dialog?.open) return;
 		dialog.close();
+	}
+
+	dialog?.addEventListener('close', () => {
 		if (image) image.removeAttribute('src');
 		setActualSize(false);
-	}
+	});
 
 	document.querySelectorAll<HTMLButtonElement>('[data-image-lightbox]').forEach((trigger) => {
 		trigger.addEventListener('click', () => {
@@ -49,7 +52,17 @@
 		setActualSize(!image?.classList.contains('is-actual-size'));
 	});
 	closeButton?.addEventListener('click', closeLightbox);
-	dialog?.addEventListener('click', (event) => {
-		if (event.target === dialog) closeLightbox();
-	});
+
+	if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+		dialog.addEventListener('click', (event) => {
+			if (event.target !== dialog) return;
+			const rect = dialog.getBoundingClientRect();
+			const isInsideDialog =
+				rect.top <= event.clientY &&
+				event.clientY <= rect.top + rect.height &&
+				rect.left <= event.clientX &&
+				event.clientX <= rect.left + rect.width;
+			if (!isInsideDialog) closeLightbox();
+		});
+	}
 </script>

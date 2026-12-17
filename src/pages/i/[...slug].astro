@@ -58,7 +58,7 @@ const modifiedTime = (post.data.updatedDate ?? post.data.pubDate).toISOString();
 				</time>
 			</div>
 			<div class="article-actions">
-				<SharePopover client:load title={post.data.title} url={canonicalUrl.toString()} />
+				<SharePopover client:idle title={post.data.title} url={canonicalUrl.toString()} />
 			</div>
 		</header>
 		<article class="markdown-body">

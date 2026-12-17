@@ -32,7 +32,7 @@ const posts = (await getCollection('blog'))
 			<div class="section-heading">
 				<h2 id="latest-title">Latest</h2>
 			</div>
-			<ul class="article-list">
+			<ul class="article-list" role="list">
 				{
 					posts.map((post) => (
 						<li>
